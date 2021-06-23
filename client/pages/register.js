@@ -5,8 +5,8 @@ import { SyncOutlined } from "@ant-design/icons";
 import Link from "next/link";
 
 const Register = () => {
-  const [name, setName] = useState("Ryan");
-  const [email, setEmail] = useState("ryan@gmail.com");
+  const [name, setName] = useState("student");
+  const [email, setEmail] = useState("student@sust.com");
   const [password, setPassword] = useState("rrrrrr");
   const [loading, setLoading] = useState(false);
 
