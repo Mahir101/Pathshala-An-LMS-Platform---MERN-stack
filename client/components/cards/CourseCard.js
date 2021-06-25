@@ -30,8 +30,8 @@ const CourseCard = ({ course }) => {
           <h4 className="pt-2">
             {paid
               ? currencyFormatter({
-                  amount: price,
-                  currency: "usd",
+                  amount: price*86,
+                  currency: "BDT",
                 })
               : "Free"}
           </h4>

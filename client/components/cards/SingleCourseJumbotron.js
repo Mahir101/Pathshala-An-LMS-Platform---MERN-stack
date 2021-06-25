@@ -54,8 +54,8 @@ const SingleCourseJumbotron = ({
           <h4 className="text-light">
             {paid
               ? currencyFormatter({
-                  amount: price,
-                  currency: "usd",
+                  amount: price*86,
+                  currency: "BDT",
                 })
               : "Free"}
           </h4>
