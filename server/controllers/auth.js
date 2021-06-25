@@ -1,8 +1,8 @@
 import User from "../models/user";
 import { hashPassword, comparePassword } from "../utils/auth";
 import jwt from "jsonwebtoken";
-import AWS from 'aws-sdk';
 import { nanoid } from "nanoid";
+import AWS from "aws-sdk";
 
 const awsConfig = {
   accessKeyId: process.env.AWS_ACCESS_KEY_ID,
@@ -22,7 +22,7 @@ export const register = async (req, res) => {
     if (!password || password.length < 6) {
       return res
         .status(400)
-        .send("Password is required and should be min 6 characters long");
+        .send("Password is required and should be min 6 characters long.");
     }
     let userExist = await User.findOne({ email }).exec();
     if (userExist) return res.status(400).send("Email is taken");
@@ -93,7 +93,6 @@ export const currentUser = async (req, res) => {
     console.log(err);
   }
 };
-
 
 export const forgotPassword = async (req, res) => {
   try {
