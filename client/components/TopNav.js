@@ -50,7 +50,7 @@ const TopNav = () => {
         icon={<AppstoreOutlined />}
       >
         <Link href="/">
-          <a>EDEMY</a>
+          <a>পাঠশালা</a>
         </Link>
       </Item>
 
