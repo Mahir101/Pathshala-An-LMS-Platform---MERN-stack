@@ -20,6 +20,7 @@ const Index = ({ courses }) => {
       </h1>
       <div className="container-fluid">
         <div className="row">
+          {console.log(courses)}
           {courses.map((course) => (
             <div key={course._id} className="col-md-4">
               <CourseCard course={course} />
