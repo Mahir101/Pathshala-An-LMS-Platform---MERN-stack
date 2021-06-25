@@ -6,12 +6,14 @@ import Link from "next/link";
 import { Context } from "../context";
 import { useRouter } from "next/router";
 import user from "../../server/models/user";
+import { useHistory } from "react-router-dom";
 
 const Register = () => {
-  const [name, setName] = useState("Ryan");
-  const [email, setEmail] = useState("ryan@gmail.com");
-  const [password, setPassword] = useState("rrrrrr");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  let history = useHistory();
 
   const {
     state: { user },
@@ -39,6 +41,9 @@ const Register = () => {
       setEmail("");
       setPassword("");
       setLoading(false);
+      // history.push("/api/login");
+      console.log("Hello")
+
     } catch (err) {
       toast(err.response.data);
       setLoading(false);
