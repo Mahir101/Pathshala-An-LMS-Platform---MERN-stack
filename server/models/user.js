@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 const { Schema } = mongoose;
+const { ObjectId } = Schema;
 
 const userSchema = new Schema(
   {
@@ -25,17 +26,18 @@ const userSchema = new Schema(
       default: "/avatar.png",
     },
     role: {
-      type: [String],
-      default: ["Subscriber"],
+      type: String,
+      default: "Subscriber",
       enum: ["Subscriber", "Instructor", "Admin"],
     },
-    stripe_account_id: "",
-    stripe_seller: {},
-    stripeSession: {},
+    // stripe_account_id: "",
+    // stripe_seller: {},
+    // stripeSession: {},
     passwordResetCode: {
       data: String,
       default: "",
     },
+    courses: [{ type: ObjectId, ref: "Course" }],
   },
   { timestamps: true }
 );
