@@ -17,12 +17,11 @@ const awsConfig = {
 const S3 = new AWS.S3(awsConfig);
 
 export const uploadImage = async (req, res) => {
-  // console.log(req.body);
+  
   try {
     const { image } = req.body;
     if (!image) return res.status(400).send("No image");
 
-    // prepare the image
     const base64Data = new Buffer.from(
       image.replace(/^data:image\/\w+;base64,/, ""),
       "base64"
@@ -77,8 +76,7 @@ export const removeImage = async (req, res) => {
 };
 
 export const create = async (req, res) => {
-  // console.log("CREATE COURSE", req.body);
-  // return;
+  
   try {
     const alreadyExist = await Course.findOne({
       slug: slugify(req.body.name.toLowerCase()),
@@ -434,8 +432,7 @@ export const userCourses = async (req, res) => {
 
 export const markCompleted = async (req, res) => {
   const { courseId, lessonId } = req.body;
-  // console.log(courseId, lessonId);
-  // find if user with that course is already created
+
   const existing = await Completed.findOne({
     user: req.user._id,
     course: courseId,
