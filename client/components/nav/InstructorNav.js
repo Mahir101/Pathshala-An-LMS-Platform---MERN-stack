@@ -15,6 +15,11 @@ const InstructorNav = () => {
           Dashboard
         </a>
       </Link>
+      <Link href="/instructor/analytics">
+        <a className={`nav-link ${current === "/instructor/analytics" && "active"}`}>
+        Analytics
+        </a>
+      </Link>
       <Link href="/instructor/course/create">
         <a
           className={`nav-link ${

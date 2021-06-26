@@ -32,23 +32,42 @@ const SingleCourse = ({ course }) => {
   const router = useRouter();
   const { slug } = router.query;
 
-  const handlePaidEnrollment = async () => {
-    // console.log("handle paid enrollment");
+  const handlePaidEnrollment = async (e) => {
+    e.preventDefault();
     try {
-      setLoading(true);
       // check if user is logged in
       if (!user) router.push("/login");
       // check if already enrolled
       if (enrolled.status)
         return router.push(`/user/course/${enrolled.course.slug}`);
+      setLoading(true);
       const { data } = await axios.post(`/api/paid-enrollment/${course._id}`);
-      const stripe = await loadStripe(process.env.NEXT_PUBLIC_STRIPE_KEY);
-      stripe.redirectToCheckout({ sessionId: data });
+      toast(data.message);
+      setLoading(false);
+      router.push(`/user/course/${data.course.slug}`);
     } catch (err) {
-      toast("Enrollment failed, try again.");
+      toast("Enrollment failed. Try again.");
       console.log(err);
       setLoading(false);
     }
+
+
+    // // console.log("handle paid enrollment");
+    // try {
+    //   setLoading(true);
+    //   // check if user is logged in
+    //   if (!user) router.push("/login");
+    //   // check if already enrolled
+    //   if (enrolled.status)
+    //     return router.push(`/user/course/${enrolled.course.slug}`);
+    //   const { data } = await axios.post(`/api/paid-enrollment/${course._id}`);
+    //   const stripe = await loadStripe(process.env.NEXT_PUBLIC_STRIPE_KEY);
+    //   stripe.redirectToCheckout({ sessionId: data });
+    // } catch (err) {
+    //   toast("Enrollment failed, try again.");
+    //   console.log(err);
+    //   setLoading(false);
+    // }
   };
 
   const handleFreeEnrollment = async (e) => {
