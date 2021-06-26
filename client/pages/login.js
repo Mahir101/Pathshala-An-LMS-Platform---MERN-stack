@@ -79,7 +79,7 @@ const Login = () => {
             className="btn btn-block btn-primary"
             disabled={!email || !password || loading}
           >
-            {loading ? <SyncOutlined spin /> : "Submit"}
+            {loading ? <SyncOutlined spin /> : "Log in"}
           </button>
         </form>
 

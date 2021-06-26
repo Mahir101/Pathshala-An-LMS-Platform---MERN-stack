@@ -38,6 +38,7 @@ const userSchema = new Schema(
       default: "",
     },
     courses: [{ type: ObjectId, ref: "Course" }],
+    money: {type: Number, default:0}
   },
   { timestamps: true }
 );

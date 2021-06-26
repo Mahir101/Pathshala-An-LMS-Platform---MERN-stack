@@ -88,7 +88,7 @@ const Register = () => {
             className="btn btn-block btn-primary"
             disabled={!name || !email || !password || loading}
           >
-            {loading ? <SyncOutlined spin /> : "Submit"}
+            {loading ? <SyncOutlined spin /> : "Sign up"}
           </button>
         </form>
 

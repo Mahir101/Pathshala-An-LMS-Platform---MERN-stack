@@ -364,6 +364,26 @@ export const paidEnrollment = async (req, res) => {
       },
       { new: true }
     ).exec();
+      console.log('SEE HERE SEEEEEEEEEE HEEEEEEEEEERRRRRRRREEEEEEEEEEE!!!!!!!!!!')
+    console.log(course.instructor)
+    try{
+      const user = await User.findByIdAndUpdate(
+            course.instructor,
+            { $inc: { money: req.params.amount } } 
+          ).exec();
+          console.log(user)
+
+    }catch(err){
+      console.log(err)
+    }
+    // try{
+    //   
+    //   }catch(err){
+    //     console.log("Input in DB error", err);
+    //     return res.status(401).send("Error in sending values in DB");
+
+    //   }
+   
 
     console.log(result);
 

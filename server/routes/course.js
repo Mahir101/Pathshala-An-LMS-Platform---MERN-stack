@@ -60,7 +60,7 @@ router.get("/check-enrollment/:courseId", requireSignin, checkEnrollment);
 
 // enrollment
 router.post("/free-enrollment/:courseId", requireSignin, freeEnrollment);
-router.post("/paid-enrollment/:courseId", requireSignin, paidEnrollment);
+router.post("/paid-enrollment/:courseId/:amount", requireSignin, paidEnrollment);
 router.get("/stripe-success/:courseId", requireSignin, stripeSuccess);
 
 router.get("/user-courses", requireSignin, userCourses);

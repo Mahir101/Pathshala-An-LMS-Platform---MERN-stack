@@ -126,10 +126,12 @@ const TopNav = () => {
           icon={<TeamOutlined />}
           className="float-right"
         >
+
           <Link href="/instructor">
             <a>Instructor</a>
           </Link>
         </Item>
+        
       )}
     </Menu>
   );

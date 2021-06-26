@@ -73,10 +73,22 @@ const dataDoughnut = {
 
 const InstructorIndex = () => {
   const [courses, setCourses] = useState([]);
+  const [user, setUser] = useState({});
 
   useEffect(() => {
     loadCourses();
+    getInstructor();
   }, []);
+
+  const getInstructor = async () => {
+    try {
+      const { data } = await axios.get("/api/get-instructor");
+      console.log("INSTRUCTOR ROUTE => ", data);
+      setUser(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const loadCourses = async () => {
     const { data } = await axios.get("/api/instructor-courses");
@@ -112,7 +124,7 @@ const InstructorIndex = () => {
           <Card.Body>
             <Card.Title>Total Income</Card.Title>
             <Card.Text>
-              <h1>৳87</h1>
+              <h1>৳ {user.money}</h1>
             </Card.Text>
           </Card.Body>
         </Card>
@@ -128,8 +140,13 @@ const InstructorIndex = () => {
       <div className='justify-content-center'>
         <h2 className='justify-content-center text-align:center'>Enrolled Students by Course</h2>
       </div>
-      <Bar height={0.09}
-        width={0.15} data={data} options={options} />
+      <div className="row">
+        <br />
+      </div>
+      <div style={{ position: "relative", margin: "auto", width: "50vw" }}>
+        <Bar height={0.09}
+          width={0.15} data={data} options={options} />
+      </div>
 
       <div className="row">
         <br />
@@ -143,10 +160,22 @@ const InstructorIndex = () => {
       <div className='justify-content-center'>
         <h2 className='justify-content-center text-align:center'>Income % by Course</h2>
       </div>
-      <Doughnut data={dataDoughnut} options={{
-        responsive: true,
-        maintainAspectRatio: true,
-      }} />
+      <div className="row">
+        <br />
+      </div>
+      <div style={{ position: "relative", margin: "auto", width: "40vw" }}>
+        <Doughnut data={dataDoughnut} options={{
+          responsive: true,
+          maintainAspectRatio: true,
+        }} />
+      </div>
+
+      <div className="row">
+        <br />
+      </div>
+      <div className="row">
+        <br />
+      </div>
     </InstructorRoute>
   );
 };

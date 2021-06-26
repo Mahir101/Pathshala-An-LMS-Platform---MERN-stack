@@ -36,12 +36,15 @@ const SingleCourse = ({ course }) => {
     e.preventDefault();
     try {
       // check if user is logged in
+      
       if (!user) router.push("/login");
       // check if already enrolled
       if (enrolled.status)
         return router.push(`/user/course/${enrolled.course.slug}`);
       setLoading(true);
-      const { data } = await axios.post(`/api/paid-enrollment/${course._id}`);
+      const cc = course.price*86
+
+      const { data } = await axios.post(`/api/paid-enrollment/${course._id}/${cc}`);
       toast(data.message);
       setLoading(false);
       router.push(`/user/course/${data.course.slug}`);
@@ -93,7 +96,7 @@ const SingleCourse = ({ course }) => {
 
   return (
     <>
-      {/* <pre>{JSON.stringify(course, null, 4)}</pre> */}
+     
       <SingleCourseJumbotron
         course={course}
         showModal={showModal}
