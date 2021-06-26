@@ -4,6 +4,72 @@ import InstructorRoute from "../../components/routes/InstructorRoute";
 import { Avatar, Tooltip } from "antd";
 import Link from "next/link";
 import { CheckCircleOutlined, CloseCircleOutlined } from "@ant-design/icons";
+import { CardDeck, Card } from 'react-bootstrap'
+import { Bar, Doughnut } from 'react-chartjs-2';
+
+const data = {
+  labels: ['Java', 'Python', 'C', 'C#', 'Rust'],
+  datasets: [
+    {
+      label: '# of Students',
+      data: [12, 19, 3, 5, 2],
+      backgroundColor: [
+        'rgba(255, 99, 132, 0.2)',
+        'rgba(54, 162, 235, 0.2)',
+        'rgba(255, 206, 86, 0.2)',
+        'rgba(75, 192, 192, 0.2)',
+        'rgba(153, 102, 255, 0.2)',
+      ],
+      borderColor: [
+        'rgba(255, 99, 132, 1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(75, 192, 192, 1)',
+        'rgba(153, 102, 255, 1)',
+      ],
+      borderWidth: 1,
+    },
+  ],
+};
+
+const options = {
+  width: "400",
+  height: "400",
+  scales: {
+    yAxes: [
+      {
+        ticks: {
+          beginAtZero: true,
+        },
+      },
+    ],
+  },
+};
+
+const dataDoughnut = {
+  labels: ['Java', 'Python', 'C', 'C#', 'Rust'],
+  datasets: [
+    {
+      label: '# ৳ of the course',
+      data: [1200, 1090, 3000, 5000, 2000],
+      backgroundColor: [
+        'rgba(255, 99, 132, 0.2)',
+        'rgba(54, 162, 235, 0.2)',
+        'rgba(255, 206, 86, 0.2)',
+        'rgba(75, 192, 192, 0.2)',
+        'rgba(153, 102, 255, 0.2)',
+      ],
+      borderColor: [
+        'rgba(255, 99, 132, 1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(75, 192, 192, 1)',
+        'rgba(153, 102, 255, 1)',
+      ],
+      borderWidth: 1,
+    },
+  ],
+};
 
 const InstructorIndex = () => {
   const [courses, setCourses] = useState([]);
@@ -21,70 +87,66 @@ const InstructorIndex = () => {
 
   return (
     <InstructorRoute>
-    
-    <h3 className="jumbotron text-center square">Total Courses: {courses.length}</h3>
-    <h3 className="jumbotron text-center square">Total Enrolled Students: 2 </h3>
-    
-     
-     
-      {/* <h1 className="jumbotron text-center square">Instructor Dashboard</h1>
-    
+      <div className="row">
+        <br />
+      </div>
 
-      {courses &&
-        courses.map((course) => (
-          <>
-            <div className="media pt-2">
-              <Avatar
-                size={80}
-                src={course.image ? course.image.Location : "/course.png"}
-              />
+      <CardDeck>
+        <Card bg='secondary'>
+          <Card.Body>
+            <Card.Title>Total Courses</Card.Title>
+            <Card.Text>
+              <h1>{courses.length}</h1>
+            </Card.Text>
+          </Card.Body>
+        </Card>
+        <Card bg='light'>
+          <Card.Body>
+            <Card.Title>Total Enrolled Students</Card.Title>
+            <Card.Text>
+              <h1>87</h1>
+            </Card.Text>
+          </Card.Body>
+        </Card>
+        <Card bg='info'>
+          <Card.Body>
+            <Card.Title>Total Income</Card.Title>
+            <Card.Text>
+              <h1>৳87</h1>
+            </Card.Text>
+          </Card.Body>
+        </Card>
+      </CardDeck>
 
-              <div className="media-body pl-2">
-                <div className="row">
-                  <div className="col">
-                    <Link
-                      href={`/instructor/course/view/${course.slug}`}
-                      className="pointer"
-                    >
-                      <a className="mt-2 text-primary">
-                        <h5 className="pt-2">{course.name}</h5>
-                      </a>
-                    </Link>
-                    <p style={{ marginTop: "-10px" }}>
-                      {course.lessons.length} Lessons
-                    </p>
+      <div className="row">
+        <br />
+      </div>
+      <div className="row">
+        <br />
+      </div>
 
-                    {course.lessons.length < 1 ? (
-                      <p style={myStyle} className="text-warning">
-                        At least 1 lesson are required to publish a course
-                      </p>
-                    ) : course.published ? (
-                      <p style={myStyle} className="text-success">
-                        Your course is live in the marketplace
-                      </p>
-                    ) : (
-                      <p style={myStyle} className="text-success">
-                        Your course is ready to be published
-                      </p>
-                    )}
-                  </div>
+      <div className='justify-content-center'>
+        <h2 className='justify-content-center text-align:center'>Enrolled Students by Course</h2>
+      </div>
+      <Bar height={0.09}
+        width={0.15} data={data} options={options} />
 
-                  <div className="col-md-3 mt-3 text-center">
-                    {course.published ? (
-                      <Tooltip title="Published">
-                        <CheckCircleOutlined className="h5 pointer text-success" />
-                      </Tooltip>
-                    ) : (
-                      <Tooltip title="Unpublished">
-                        <CloseCircleOutlined className="h5 pointer text-warning" />
-                      </Tooltip>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </>
-        ))} */}
+      <div className="row">
+        <br />
+      </div>
+      <div className="row">
+        <br />
+      </div>
+
+
+
+      <div className='justify-content-center'>
+        <h2 className='justify-content-center text-align:center'>Income % by Course</h2>
+      </div>
+      <Doughnut data={dataDoughnut} options={{
+        responsive: true,
+        maintainAspectRatio: true,
+      }} />
     </InstructorRoute>
   );
 };
