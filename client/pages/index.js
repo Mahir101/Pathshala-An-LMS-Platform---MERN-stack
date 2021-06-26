@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import CourseCard from "../components/cards/CourseCard";
-import { Form, InputGroup, FormControl } from 'react-bootstrap'
+import { Form, Col, Button } from 'react-bootstrap'
 import { useHistory } from 'react-router-dom';
 
 const Index = () => {
@@ -20,13 +20,6 @@ const Index = () => {
     };
     fetchCourses();
   }, []);
-
-  // useEffect(() => {
-  //   setFinal([])
-  //   const temp = courses.filter((cat) => cat.name.toLowerCase().includes(search) === true)
-  //   setFinal(temp)
-  //   console.log(final)
-  // }, [search])
 
   useEffect(() => {
 
@@ -48,28 +41,27 @@ const Index = () => {
 
   return (
     <>
-      <div>
-
-        <Form inline onSubmit={submitHandler}>
-          <InputGroup>
-            <InputGroup.Prepend onClick={submitHandler}>
-              <InputGroup.Text id="basic-addon1">Search</InputGroup.Text>
-            </InputGroup.Prepend>
-            <FormControl onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search..."
-              aria-label="search"
-              aria-describedby="basic-addon1"
-            />
-          </InputGroup>
-        </Form>
 
 
+
+      <Form onSubmit={submitHandler}>
+        <Form.Row className="align-items-center justify-content-center">
+          <Col sm={3} className="my-1">
+            <Form.Label htmlFor="inlineFormInputName" srOnly>
+              Name
+            </Form.Label>
+            <Form.Control id="inlineFormInputName" placeholder="Search Courses..." onChange={(e) => setSearch(e.target.value)} />
+          </Col>
+          <Col xs="auto" className="my-1">
+            <Button type="submit" onClick={submitHandler}>Search</Button>
+          </Col>
+        </Form.Row>
+      </Form>
+
+      <div className="row">
+        <br />
       </div>
 
-
-      {/* <h1 className="jumbotron text-center bg-primary square">
-        Online Education Marketplace
-      </h1> */}
       <div className="container-fluid">
         <div className="row">
           {/* {console.log(courses)} */}
@@ -85,7 +77,7 @@ const Index = () => {
 };
 
 // export async function getServerSideProps() {
-//   const { data } = await axios.get(`${process.env.API}/courses`);
+//   const {data} = await axios.get(`${process.env.API}/courses`);
 //   return {
 //     props: {
 //       courses: data,
