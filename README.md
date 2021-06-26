@@ -24,7 +24,5 @@ Functionalities:
 8. Role-based access for instructors and students with a dedicated dashboard
 9. Global state management using react context API and reducer hook
 
-Database Diagram: 
-![Database_Diagram](https://raw.githubusercontent.com/CSE-446-2016/group_25/main/Database%20Diagram.png)
-
-
+Database Diagram:
+![Database Diagram](https://user-images.githubusercontent.com/39150694/123501688-81f21180-d668-11eb-8f66-366ae9c6740a.png)
