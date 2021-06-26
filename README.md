@@ -25,6 +25,6 @@ Functionalities:
 9. Global state management using react context API and reducer hook
 
 Database Diagram: 
-![Database Diagram](Database Diagram.png)
+![Database_Diagram](https://raw.githubusercontent.com/CSE-446-2016/group_25/main/Database%20Diagram.png)
 
 
