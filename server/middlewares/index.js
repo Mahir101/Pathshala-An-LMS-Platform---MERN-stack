@@ -8,6 +8,7 @@ export const requireSignin = expressJwt({
   algorithms: ["HS256"],
 });
 
+//Check is intructor or not
 export const isInstructor = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id).exec();
@@ -21,6 +22,7 @@ export const isInstructor = async (req, res, next) => {
   }
 };
 
+//Check is enrolled or not 
 export const isEnrolled = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id).exec();

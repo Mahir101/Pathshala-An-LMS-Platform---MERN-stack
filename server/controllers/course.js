@@ -16,6 +16,7 @@ const awsConfig = {
 
 const S3 = new AWS.S3(awsConfig);
 
+//Upload image
 export const uploadImage = async (req, res) => {
   
   try {
@@ -53,6 +54,8 @@ export const uploadImage = async (req, res) => {
   }
 };
 
+
+//Remove image
 export const removeImage = async (req, res) => {
   try {
     const { image } = req.body;
@@ -107,10 +110,10 @@ export const read = async (req, res) => {
   }
 };
 
+
+//Upload Video
 export const uploadVideo = async (req, res) => {
   try {
-    // console.log("req.user._id", req.user._id);
-    // console.log("req.params.instructorId", req.params.instructorId);
     if (req.user._id != req.params.instructorId) {
       return res.status(400).send("Unauthorized");
     }
@@ -142,6 +145,8 @@ export const uploadVideo = async (req, res) => {
   }
 };
 
+
+//Remove Video
 export const removeVideo = async (req, res) => {
   try {
     if (req.user._id != req.params.instructorId) {
@@ -149,7 +154,6 @@ export const removeVideo = async (req, res) => {
     }
 
     const { Bucket, Key } = req.body;
-    // console.log("VIDEO REMOVE =====> ", req.body);
 
     // video params
     const params = {
@@ -171,6 +175,8 @@ export const removeVideo = async (req, res) => {
   }
 };
 
+
+//Add Lesson
 export const addLesson = async (req, res) => {
   try {
     const { slug, instructorId } = req.params;
@@ -199,9 +205,7 @@ export const addLesson = async (req, res) => {
 export const update = async (req, res) => {
   try {
     const { slug } = req.params;
-    // console.log(slug);
     const course = await Course.findOne({ slug }).exec();
-    // console.log("COURSE FOUND => ", course);
     if (req.user._id != course.instructor) {
       return res.status(400).send("Unauthorized");
     }
@@ -217,6 +221,8 @@ export const update = async (req, res) => {
   }
 };
 
+
+//Remove Lesson
 export const removeLesson = async (req, res) => {
   const { slug, lessonId } = req.params;
   const course = await Course.findOne({ slug }).exec();
@@ -231,9 +237,10 @@ export const removeLesson = async (req, res) => {
   res.json({ ok: true });
 };
 
+
+//Update Lesson
 export const updateLesson = async (req, res) => {
   try {
-    // console.log("UPDATE LESSON", req.body);
     const { slug } = req.params;
     const { _id, title, content, video, free_preview } = req.body;
     const course = await Course.findOne({ slug }).select("instructor").exec();
@@ -254,7 +261,6 @@ export const updateLesson = async (req, res) => {
       },
       { new: true }
     ).exec();
-    // console.log("updated", updated);
     res.json({ ok: true });
   } catch (err) {
     console.log(err);
@@ -262,6 +268,8 @@ export const updateLesson = async (req, res) => {
   }
 };
 
+
+//Publish Course
 export const publishCourse = async (req, res) => {
   try {
     const { courseId } = req.params;
@@ -283,6 +291,8 @@ export const publishCourse = async (req, res) => {
   }
 };
 
+
+//Unpublish course
 export const unpublishCourse = async (req, res) => {
   try {
     const { courseId } = req.params;
@@ -311,6 +321,8 @@ export const courses = async (req, res) => {
   res.json(all);
 };
 
+
+//Check Enrollment
 export const checkEnrollment = async (req, res) => {
   const { courseId } = req.params;
   // find courses of the currently logged in user
@@ -327,6 +339,8 @@ export const checkEnrollment = async (req, res) => {
   });
 };
 
+
+//Enrollment for free course
 export const freeEnrollment = async (req, res) => {
   try {
     // check if course is free or paid
@@ -351,6 +365,8 @@ export const freeEnrollment = async (req, res) => {
   }
 };
 
+
+//Enrollment for paid course
 export const paidEnrollment = async (req, res) => {
   try {
     // check if course is free or paid
@@ -364,7 +380,6 @@ export const paidEnrollment = async (req, res) => {
       },
       { new: true }
     ).exec();
-      console.log('SEE HERE SEEEEEEEEEE HEEEEEEEEEERRRRRRRREEEEEEEEEEE!!!!!!!!!!')
     console.log(course.instructor)
     try{
       const user = await User.findByIdAndUpdate(
@@ -376,15 +391,7 @@ export const paidEnrollment = async (req, res) => {
     }catch(err){
       console.log(err)
     }
-    // try{
-    //   
-    //   }catch(err){
-    //     console.log("Input in DB error", err);
-    //     return res.status(401).send("Error in sending values in DB");
-
-    //   }
    
-
     console.log(result);
 
     res.json({

@@ -1,8 +1,8 @@
 import User from "../models/user";
 import Course from "../models/course";
-import queryString from "query-string";
-const stripe = require("stripe")(process.env.STRIPE_SECRET);
 
+
+//Make Instructor
 export const makeInstructor = async (req, res) => {
   try {
   
@@ -16,11 +16,10 @@ export const makeInstructor = async (req, res) => {
   }
 };
 
-
+//Current Instructor
 export const currentInstructor = async (req, res) => {
   try {
     let user = await User.findById(req.user._id).select("-password").exec();
-    // console.log("CURRENT INSTRUCTOR => ", user);
     if (!user.role.includes("Instructor")) {
       return res.sendStatus(403);
     } else {
@@ -31,6 +30,7 @@ export const currentInstructor = async (req, res) => {
   }
 };
 
+//List of course for the instrutors
 export const instructorCourses = async (req, res) => {
   try {
     const courses = await Course.find({ instructor: req.user._id })
@@ -42,6 +42,8 @@ export const instructorCourses = async (req, res) => {
   }
 };
 
+
+//Total number of student for the course
 export const studentCount = async (req, res) => {
   try {
     const users = await User.find({ courses: req.body.courseId })
@@ -53,11 +55,10 @@ export const studentCount = async (req, res) => {
   }
 };
 
-
+//Get Instructor
 export const getInstructor = async (req, res) => {
   try {
     let user = await User.findById(req.user._id).select("-password").exec();
-    // console.log("CURRENT INSTRUCTOR => ", user);
     if (!user.role.includes("Instructor")) {
       return res.sendStatus(403);
     } else {
