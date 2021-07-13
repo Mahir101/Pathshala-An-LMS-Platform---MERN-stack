@@ -16,7 +16,6 @@ const Login = () => {
     state: { user },
     dispatch,
   } = useContext(Context);
-  // const { user } = state;
 
   // router
   const router = useRouter();
@@ -27,14 +26,12 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // console.table({ name, email, password });
     try {
       setLoading(true);
       const { data } = await axios.post(`/api/login`, {
         email,
         password,
       });
-      // console.log("LOGIN RESPONSE", data);
       dispatch({
         type: "LOGIN",
         payload: data,

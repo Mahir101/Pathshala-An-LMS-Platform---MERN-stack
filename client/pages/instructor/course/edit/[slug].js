@@ -131,7 +131,6 @@ const CourseEdit = () => {
       ...values,
       image,
     });
-    // console.log("LESSONS REARRANGED RES => ", data);
     toast("Lessons rearranged successfully");
   };
 
@@ -204,7 +203,6 @@ const CourseEdit = () => {
   return (
     <InstructorRoute>
       <h1 className="jumbotron text-center square">Update Course</h1>
-      {/* {JSON.stringify(values)} */}
       <div className="pt-3 pb-3">
         <CourseCreateForm
           handleSubmit={handleSubmit}
@@ -218,9 +216,6 @@ const CourseEdit = () => {
           editPage={true}
         />
       </div>
-      {/* <pre>{JSON.stringify(values, null, 4)}</pre>
-      <hr />
-      <pre>{JSON.stringify(image, null, 4)}</pre> */}
 
       <hr />
 
@@ -272,7 +267,6 @@ const CourseEdit = () => {
           progress={progress}
           uploading={uploading}
         />
-        {/* <pre>{JSON.stringify(current, null, 4)}</pre> */}
       </Modal>
     </InstructorRoute>
   );

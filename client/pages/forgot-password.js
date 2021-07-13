@@ -40,10 +40,9 @@ const ForgotPassword = () => {
     }
   };
 
+  //Reset Password
   const handleResetPassword = async (e) => {
     e.preventDefault();
-    // console.log(email, code, newPassword);
-    // return;
     try {
       setLoading(true);
       const { data } = await axios.post("/api/reset-password", {

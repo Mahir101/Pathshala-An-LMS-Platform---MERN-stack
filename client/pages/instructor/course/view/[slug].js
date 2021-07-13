@@ -155,7 +155,6 @@ const CourseView = () => {
   return (
     <InstructorRoute>
       <div className="contianer-fluid pt-3">
-        {/* <pre>{JSON.stringify(course, null, 4)}</pre> */}
         {course && (
           <div className="container-fluid pt-1">
             <div className="media pt-2">
