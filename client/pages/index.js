@@ -16,7 +16,6 @@ const Index = () => {
       const { data } = await axios.get("/api/courses");
       setCourses(data);
       setFinal(data)
-      // console.log(data)
     };
     fetchCourses();
   }, []);
@@ -26,7 +25,7 @@ const Index = () => {
   }, [value])
 
 
-
+//Course Search functionality
   const submitHandler = (e) => {
     e.preventDefault()
     setFinal([])
@@ -64,7 +63,6 @@ const Index = () => {
 
       <div className="container-fluid">
         <div className="row">
-          {/* {console.log(courses)} */}
           {final.map((course) => (
             <div key={course._id} className="col-md-4">
               <CourseCard course={course} />
@@ -75,14 +73,5 @@ const Index = () => {
     </>
   );
 };
-
-// export async function getServerSideProps() {
-//   const {data} = await axios.get(`${process.env.API}/courses`);
-//   return {
-//     props: {
-//       courses: data,
-//     },
-//   };
-// }
 
 export default Index;
