@@ -25,7 +25,5 @@ router.get("/instructor-courses", requireSignin, instructorCourses);
 
 router.post("/instructor/student-count", requireSignin, studentCount);
 
-// router.post("/instructor/walletmoney", requireSignin, walletMoney);
-
 
 module.exports = router;

@@ -13,9 +13,10 @@ const awsConfig = {
 
 const SES = new AWS.SES(awsConfig);
 
+
+//Register
 export const register = async (req, res) => {
   try {
-    // console.log(req.body);
     const { name, email, password } = req.body;
     // validation
     if (!name) return res.status(400).send("Name is required");
@@ -37,7 +38,6 @@ export const register = async (req, res) => {
       password: hashedPassword,
     });
     await user.save();
-    // console.log("saved user", user);
     return res.json({ ok: true });
   } catch (err) {
     console.log(err);
@@ -45,9 +45,10 @@ export const register = async (req, res) => {
   }
 };
 
+
+//login 
 export const login = async (req, res) => {
   try {
-    // console.log(req.body);
     const { email, password } = req.body;
     // check if our db has user with that email
     const user = await User.findOne({ email }).exec();
@@ -65,7 +66,6 @@ export const login = async (req, res) => {
     // send token in cookie
     res.cookie("token", token, {
       httpOnly: true,
-      // secure: true, // only works on https
     });
     // send user as json response
     res.json(user);
@@ -75,6 +75,8 @@ export const login = async (req, res) => {
   }
 };
 
+
+//Logout
 export const logout = async (req, res) => {
   try {
     res.clearCookie("token");
@@ -87,17 +89,17 @@ export const logout = async (req, res) => {
 export const currentUser = async (req, res) => {
   try {
     const user = await User.findById(req.user._id).select("-password").exec();
-    console.log("CURRENT_USER", user);
     return res.json({ ok: true });
   } catch (err) {
     console.log(err);
   }
 };
 
+
+//Forgot Password
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
-    // console.log(email);
     const shortCode = nanoid(6).toUpperCase();
     const user = await User.findOneAndUpdate(
       { email },
@@ -146,10 +148,11 @@ export const forgotPassword = async (req, res) => {
   }
 };
 
+
+//Reset Password
 export const resetPassword = async (req, res) => {
   try {
     const { email, code, newPassword } = req.body;
-    // console.table({ email, code, newPassword });
     const hashedPassword = await hashPassword(newPassword);
 
     const user = User.findOneAndUpdate(
