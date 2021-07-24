@@ -3,7 +3,9 @@ import Link from "next/link";
 import { currencyFormatter } from "../../utils/helpers";
 
 const { Meta } = Card;
-
+//view section of course item : course card
+// added name, instructor, price, image, slug, paid, category
+// view section of other items inside the course card - add here
 const CourseCard = ({ course }) => {
   const { name, instructor, price, image, slug, paid, category } = course;
   return (

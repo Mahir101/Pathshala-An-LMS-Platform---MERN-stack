@@ -44,6 +44,8 @@ const SingleCourse = ({ course }) => {
       if (enrolled.status)
         return router.push(`/user/course/${enrolled.course.slug}`);
       setLoading(true);
+      //Payment converted BDT Rate
+      //Can use helper.js
       const cc = course.price*86
 
       const { data } = await axios.post(`/api/paid-enrollment/${course._id}/${cc}`);

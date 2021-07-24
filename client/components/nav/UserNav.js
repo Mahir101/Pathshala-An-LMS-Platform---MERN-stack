@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+//Inherit TopNav.js
+
 const UserNav = () => {
   const [current, setCurrent] = useState("");
 

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+//Inherit TopNav.js
+
 const InstructorNav = () => {
   const [current, setCurrent] = useState("");
 
@@ -29,6 +31,9 @@ const InstructorNav = () => {
           Course Create
         </a>
       </Link>
+
+      //Updated Navbar - revenur section omitted
+      //Activity details in overall analytics section
 
       {/* <Link href="/instructor/revenue">
         <a

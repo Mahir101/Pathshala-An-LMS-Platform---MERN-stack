@@ -1,6 +1,9 @@
 import { List, Avatar } from "antd";
 const { Item } = List;
 
+// view section of lesson part of a particular course
+// currentluy in grid view style
+
 const SingleCourseLessons = ({
   lessons,
   setPreview,

@@ -1,5 +1,7 @@
 import { Select, Button, Avatar, Badge } from "antd";
 
+// Form for Course Creation - Instructor Side
+
 const { Option } = Select;
 
 const CourseCreateForm = ({
@@ -58,10 +60,12 @@ const CourseCreateForm = ({
               </div>
             </div>
 
+            // Applied both USD and BDT
+            // Call the CurrencyFormatter in utils/helpers.js
             {values.paid && (
               <div className="form-group">
                 <Select
-                  defaultValue="$9.99"
+                  defaultValue="$9.99" 
                   style={{ widht: "100%" }}
                   onChange={(v) => setValues({ ...values, price: v })}
                   tokenSeparators={[,]}
