@@ -29,7 +29,7 @@
 
 ## 💻 Implemented Functionalities:
 
->  - Instructors can create,edit,delete,publish course 
+>  - Instructors can create, edit, delete, publish course 
 >  - Course video image save on AWS S3 
 >  - AWS SES for forgot password 
 >  - User dashboard for courses with options to keep track of completed lessons 
