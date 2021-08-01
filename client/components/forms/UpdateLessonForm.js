@@ -2,6 +2,9 @@ import { Button, Progress, Switch } from "antd";
 import { CloseCircleFilled, CloseCircleOutlined } from "@ant-design/icons";
 import ReactPlayer from "react-player";
 
+//Inherit Lesson Form
+//Update Existing Lesson part of a course card
+
 const UpdateLessonForm = ({
   current,
   setCurrent,
