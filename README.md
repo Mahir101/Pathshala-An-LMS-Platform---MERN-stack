@@ -27,7 +27,7 @@
 >  - JWT
 >  - Stripe
 
-## 🪶 Implemented Functionalities:
+## 💻 Implemented Functionalities:
 
 >  - Instructors can create,edit,delete,publish course 
 >  - Course video image save on AWS S3 
