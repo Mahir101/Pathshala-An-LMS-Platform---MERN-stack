@@ -1,44 +1,62 @@
-# group_25
+# পাঠশালা 
+>  পাঠশালা is an eLearning platform like Udemy where instructors can sell their courses and subscribers can buy courses and enrich their skills. There are two types of users: 
+>  - Instructors  
+>  - Subscribers
 
-**Developed By:**
+## 👨‍💻 Developed By
 
-1. Soumik Sarker (Reg No: 2016331024)
-2. Md. Mahir Labib (Reg No: 2016331031)
-3. Ali Hasan Md. Linkon (Reg No: 2016331045)
+>  - **Soumik Sarker**  
+>  Reg No: 2016331024
+>  - **Md. Mahir Labib**  
+>  Reg No: 2016331031
+>   - **Ali Hasan Md. Linkon**  
+>   Reg No: 2016331045
 
-This website is mainly built as a Learning platform. We tried to implement this website using the MERN structure. There are two types of user: 
-1) Instructors
-2) Subscribers 
+## ⚙️ Technology Stack & Services
 
-People can get access to fantastic courses on our website.
+>  - React.js 
+>  - Node.js 
+>  - Express.js
+>  - Next.js 
+>  - JavaScript
+>  -  React-bootstrap 
+>  - MongoDB 
+>  - Moongose
+>  - AWS S3 
+>  - AWS SES 
+>  - JWT
+>  - Stripe
 
-**Technology Stack:** 
-ReactJs, NodeJs, NextJs, Vanilla JavaScript, HTML, CSS, AWS S3, AWS SES, React-bootstrap
+## 🪶 Implemented Functionalities:
 
-**Functionalities:**
-1. Master frontend/backend Full Stack/MERN Stack
-2. User dashboard for courses with options to keep track of completed lessons
-3. Learn to use AWS IAM (user management), SES (for email), and S3 (for storage)
-4. Course creation/management with lessons add/update/rearrange
-5. Fully automated payment system
-6. Free and paid course enrollment option
-7. Production-ready authentication using cookies including password reset (JWT Authentication)
-8. Role-based access for instructors and students with a dedicated dashboard
-9. Global state management using react context API and reducer hook
+>  - Instructors can create,edit,delete,publish course 
+>  - Course video image save on AWS S3 
+>  - AWS SES for forgot password 
+>  - User dashboard for courses with options to keep track of completed lessons 
+>  - Free and paid course enrollment option 
+>  - Production-ready authentication using cookies including password reset (JWT Authentication) 
+>  - Role-based access for instructors and students with a dedicated dashboard
+>  - User dashboard for courses with options to keep track of completed lessons
+>  - Learn to use AWS IAM (user management), SES (for email), and S3 (for storage)
+>  -  Fully automated payment system
+>  -  Global state management using react context API and reducer hook
 
-**Database Diagram:**
+## 🗺️ Database Diagram
 ![Database Diagram](https://user-images.githubusercontent.com/39150694/123501688-81f21180-d668-11eb-8f66-366ae9c6740a.png)
 
-**To run server:**
-1. Go to \server
-2. Delete json.lock file
-3. Enter 'npm install' command in CMD
-4. Then enter 'npm start' command in CMD to run server at localhost:8000
+## 💻 How to run code file
+### To run server
 
-**To run client:**
-1. Go to \client
-2. Delete json.lock file
-3. Enter 'npm install' command in CMD
-4. Then enter 'npm run dev' command in CMD to run client at localhost:3000
+> 1. Go to \server
+> 2. Delete json.lock file
+> 3. Enter 'npm install' command in CMD
+> 4. Then enter 'npm start' command in CMD to run server at localhost:8000
 
-Node version: 16.2.0
+### To run client
+
+> 1. Go to \client
+> 2. Delete json.lock file
+> 3. Enter 'npm install' command in CMD
+> 4. Then enter 'npm run dev' command in CMD to run client at localhost:3000
+
+**Node version: 16.2.0**
